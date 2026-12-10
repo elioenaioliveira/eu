@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elioenai Oliveira | Cientista Analítico, Dev Full-Stack & Data Scientist</title>
+    <meta name="description" content="Portfólio profissional de Elioenai Gabriel Henrique de Oliveira — Cientista Analítico, Farmacêutico, Especialista em Ciência de Dados pela UNICAMP e Desenvolvedor Full-Stack na Fidati.">
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 for crisp icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            850: '#0d192e',
+                            900: '#091224',
+                            950: '#050b16',
+                        },
+                        tech: {
+                            cyan: '#06b6d4',
+                            emerald: '#10b981',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle patterns and transitions */
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(6, 182, 212, 0.14) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        .dark .bg-grid-pattern {
+            background-image: radial-gradient(rgba(6, 182, 212, 0.12) 1px, transparent 1px);
+        }
+
+        /* Scroll reveal animation classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #091224;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-navy-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-cyan-500 selection:text-white">
+
+    <!-- ==================== NAVBAR FIXA ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/85 dark:bg-navy-950/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo / Monogram -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center text-white font-mono font-bold text-lg shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+                        EO
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-slate-900 dark:text-white tracking-tight leading-none text-base sm:text-lg">Elioenai Oliveira</span>
+                        <span class="text-[11px] font-mono text-cyan-600 dark:text-cyan-400 mt-0.5">Science • Code • Data</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium">
+                    <a href="#sobre" class="text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Sobre</a>
+                    <a href="#experiencia" class="text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Experiência</a>
+                    <a href="#formacao" class="text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Formação</a>
+                    <a href="#publicacoes" class="text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Publicações</a>
+                    <a href="#clientes" class="text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Clientes & Projetos</a>
+                    <a href="#contato" class="text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Contato</a>
+                </nav>
+
+                <!-- Theme Toggle & Mobile Menu Button -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button id="theme-toggle" aria-label="Alternar Tema" class="p-2.5 rounded-xl bg-slate-100 dark:bg-navy-850 text-slate-700 dark:text-cyan-400 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/70 transition-all">
+                        <i id="theme-icon" class="fas fa-sun text-base"></i>
+                    </button>
+                    
+                    <a href="#contato" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 dark:bg-cyan-500 text-white dark:text-navy-950 font-semibold text-sm hover:opacity-90 transition-all shadow-sm">
+                        <span>Falar Comigo</span>
+                    </a>
+
+                    <button id="mobile-menu-btn" aria-label="Abrir Menu" class="lg:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-navy-850 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/70">
+                        <i class="fas fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white dark:bg-navy-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-5 space-y-1 shadow-xl">
+            <a href="#sobre" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-850">Sobre & Competências</a>
+            <a href="#experiencia" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-850">Experiência Profissional</a>
+            <a href="#formacao" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-850">Formação Acadêmica</a>
+            <a href="#publicacoes" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-850">Publicações Científicas</a>
+            <a href="#clientes" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-850">Clientes & Projetos</a>
+            <a href="#contato" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-cyan-600 dark:text-cyan-400 font-semibold">Contato</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO / APRESENTAÇÃO PESSOAL ==================== -->
+    <section id="inicio" class="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden bg-grid-pattern">
+        <!-- Decorative Ambient Glows -->
+        <div class="absolute top-20 left-1/4 w-72 h-72 bg-cyan-500/15 dark:bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-1/4 w-80 h-80 bg-emerald-500/15 dark:bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Presentation -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-700 dark:text-cyan-300 text-xs sm:text-sm font-mono font-medium">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                        <span>Especialista em Dados (UNICAMP) • Dev Full-Stack (Fidati)</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+                        Elioenai Gabriel Henrique de <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-emerald-500">Oliveira</span>
+                    </h1>
+
+                    <h2 class="text-lg sm:text-xl font-semibold text-slate-700 dark:text-slate-300">
+                        Cientista Analítico, Farmacêutico & Desenvolvedor Full-Stack / Especialista em Dados
+                    </h2>
+
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+                        Profissional híbrido que une o rigor científico (Química Analítica, Farmácia, P&D e Nanotecnologia) com engenharia de software e Ciência de Dados — com especialização concluída pela <strong class="text-slate-800 dark:text-slate-200">UNICAMP</strong> e mais de <strong class="text-slate-800 dark:text-slate-200">11 anos de atuação na Fidati</strong> desenvolvendo sites, sistemas e aplicativos. Focado em transformar processos complexos em soluções digitais inteligentes, automação e análise de dados.
+                    </p>
+
+                    <!-- Call to Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                        <a href="#publicacoes" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-600 to-emerald-600 hover:from-cyan-500 hover:to-emerald-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-cyan-500/25 transition-all">
+                            <i class="fas fa-microscope"></i>
+                            <span>Ver Publicações</span>
+                        </a>
+                        <a href="#clientes" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white dark:bg-navy-850 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-900 dark:text-white font-semibold text-sm sm:text-base border border-slate-300 dark:border-slate-700 shadow-sm transition-all">
+                            <i class="fas fa-laptop-code text-cyan-600 dark:text-cyan-400"></i>
+                            <span>Projetos & Clientes</span>
+                        </a>
+                        <a href="#contato" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl text-slate-700 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 font-semibold text-sm sm:text-base transition-colors">
+                            <span>Entrar em Contato</span>
+                            <i class="fas fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+
+                    <!-- Social & Academic Profiles -->
+                    <div class="pt-4 border-t border-slate-200/80 dark:border-slate-800/80">
+                        <p class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Perfis Acadêmicos & Desenvolvimento</p>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <a href="https://www.linkedin.com/in/elioenai-gabriel-henrique-de-oliveira-099792137" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-500 dark:hover:border-cyan-500 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-medium transition-all shadow-sm">
+                                <i class="fab fa-linkedin text-[#0A66C2] text-base"></i>
+                                <span>LinkedIn</span>
+                            </a>
+                            <a href="https://github.com/elioenaioliveira/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-500 dark:hover:border-cyan-500 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-medium transition-all shadow-sm">
+                                <i class="fab fa-github text-slate-900 dark:text-white text-base"></i>
+                                <span>GitHub</span>
+                            </a>
+                            <a href="http://lattes.cnpq.br/6056971073547680" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-medium transition-all shadow-sm">
+                                <i class="fas fa-graduation-cap text-emerald-500 text-base"></i>
+                                <span>Currículo Lattes</span>
+                            </a>
+                            <a href="https://www.researchgate.net/profile/Elioenai-Gabriel-Henrique-De-Oliveira" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-medium transition-all shadow-sm">
+                                <i class="fab fa-researchgate text-[#00CCBB] text-base"></i>
+                                <span>ResearchGate</span>
+                            </a>
+                            <a href="https://g.dev/elioenaioliveira" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-500 dark:hover:border-cyan-500 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-medium transition-all shadow-sm">
+                                <i class="fab fa-google text-cyan-500 text-base"></i>
+                                <span>Google Dev</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Hybrid Profile Card / Metrics -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-2xl bg-white/90 dark:bg-navy-900/90 backdrop-blur-xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-2xl animate-float">
+                        <!-- Top Code Window Header -->
+                        <div class="flex items-center justify-between pb-4 mb-6 border-b border-slate-200 dark:border-slate-800">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                            </div>
+                            <span class="text-xs font-mono text-slate-400">profile_hybrid.py</span>
+                        </div>
+
+                        <!-- Structured Profile Highlights -->
+                        <div class="space-y-4 font-mono text-xs sm:text-sm">
+                            <div class="p-3.5 rounded-xl bg-slate-100/80 dark:bg-navy-950/80 border border-slate-200/70 dark:border-slate-800">
+                                <span class="text-cyan-600 dark:text-cyan-400">const</span> <span class="text-emerald-600 dark:text-emerald-400">dnaProfissional</span> = {
+                                <div class="pl-4 mt-1.5 space-y-1 text-slate-700 dark:text-slate-300">
+                                    <div><span class="text-slate-400">ciencia:</span> "Química Analítica & Farmácia",</div>
+                                    <div><span class="text-slate-400">dados:</span> "Especialista UNICAMP (2025)",</div>
+                                    <div><span class="text-slate-400">software:</span> "Fidati Full-Stack (2015–2026)",</div>
+                                    <div><span class="text-slate-400">foco:</span> ["IA", "Quimiometria", "Web & Apps"]</div>
+                                </div>
+                                };
+                            </div>
+
+                            <!-- Key Counters -->
+                            <div class="grid grid-cols-3 gap-3 pt-2 font-sans">
+                                <div class="p-3.5 rounded-xl bg-gradient-to-br from-cyan-500/10 to-transparent border border-cyan-500/20 text-center">
+                                    <div class="text-2xl font-extrabold text-cyan-600 dark:text-cyan-400">+11</div>
+                                    <div class="text-[11px] font-medium text-slate-600 dark:text-slate-400 mt-0.5">Anos na Fidati</div>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-gradient-to-br from-emerald-500/10 to-transparent border border-emerald-500/20 text-center">
+                                    <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">5+</div>
+                                    <div class="text-[11px] font-medium text-slate-600 dark:text-slate-400 mt-0.5">Publicações & Notas</div>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-gradient-to-br from-blue-500/10 to-transparent border border-blue-500/20 text-center">
+                                    <div class="text-2xl font-extrabold text-blue-600 dark:text-blue-400">+900h</div>
+                                    <div class="text-[11px] font-medium text-slate-600 dark:text-slate-400 mt-0.5">Formação Técnica</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO SOBRE & COMPETÊNCIAS (3 PILARES) ==================== -->
+    <section id="sobre" class="py-20 bg-white dark:bg-navy-900/60 border-y border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="text-xs font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400 font-semibold">Atuação Multidisciplinar</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">
+                    Três Pilares de Especialização
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-3 text-base sm:text-lg">
+                    A sinergia entre bancada laboratorial, desenvolvimento de software desde os 18 anos e ciência de dados aplicada permite resolver problemas de ponta a ponta.
+                </p>
+            </div>
+
+            <!-- Interactive Pillar Filter Tabs (Mobile & Desktop friendly) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Pilar 1 -->
+                <div class="reveal group rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 p-7 transition-all duration-300 shadow-sm hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-flask-vial"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">
+                        Química Analítica, Farmácia & P&D
+                    </h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+                        Sólida experiência industrial e farmacêutica em validação analítica, controle de qualidade rigoroso, nanotecnologia e desenvolvimento de formulações funcionais.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-mono">Cromatografia LC/GC/IC</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-mono">ICP-OES</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-mono">UV-Vis & FT-NIR</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-mono">ISO 9001/14001</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-mono">BPF & BPL</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-mono">Micro/Nanoencapsulação</span>
+                    </div>
+                </div>
+
+                <!-- Pilar 2 -->
+                <div class="reveal group rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 p-7 transition-all duration-300 shadow-sm hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">
+                        Engenharia de Software & Web/App
+                    </h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+                        Atuação contínua na <strong class="text-slate-800 dark:text-slate-200">Fidati (2015–2026)</strong> arquitetando websites, aplicações web responsivas, sistemas internos e automações sob medida para empresas e laboratórios.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 text-xs font-mono">HTML / CSS / JS</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 text-xs font-mono">Python & R</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 text-xs font-mono">Google Apps Script</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 text-xs font-mono">Power Apps</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 text-xs font-mono">VBA & Automação</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 text-xs font-mono">Sistemas Sob Medida</span>
+                    </div>
+                </div>
+
+                <!-- Pilar 3 -->
+                <div class="reveal group rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/60 p-7 transition-all duration-300 shadow-sm hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">
+                        Ciência de Dados & Inteligência Artificial
+                    </h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+                        Especialização pela <strong class="text-slate-800 dark:text-slate-200">UNICAMP</strong> aplicando algoritmos de aprendizado de máquina, estatística multivariada e mineração de dados para decisões preditivas.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-mono">Mineração de Dados</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-mono">IA Aplicada</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-mono">Quimiometria</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-mono">Modelagem Preditiva</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-mono">Análise Estatística</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO EXPERIÊNCIA PROFISSIONAL ==================== -->
+    <section id="experiencia" class="py-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-xs font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400 font-semibold">Trajetória</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">
+                    Experiência Profissional
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-3">
+                    Uma jornada construída em paralelo entre o desenvolvimento de software desde os 18 anos e a atuação técnico-científica em indústrias químicas, farmacêuticas e de biotecnologia.
+                </p>
+            </div>
+
+            <!-- Timeline -->
+            <div class="relative border-l-2 border-cyan-500/40 ml-3 sm:ml-6 space-y-10">
+                
+                <!-- Item 1: Fidati -->
+                <div class="reveal relative pl-8 sm:pl-10">
+                    <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-cyan-500 border-4 border-slate-50 dark:border-navy-950 shadow-md"></span>
+                    <div class="rounded-2xl bg-white dark:bg-navy-900 border border-cyan-500/40 p-6 sm:p-7 shadow-lg shadow-cyan-500/5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 text-xs font-mono font-semibold">
+                                <i class="fas fa-laptop-code"></i> 2015 – 2026 (Dos 18 anos até o presente • Atuação Paralela)
+                            </span>
+                            <span class="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-semibold">Tecnologia & Software</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">
+                            Desenvolvedor de Sites, Sistemas e Aplicativos
+                        </h3>
+                        <div class="text-sm font-semibold text-cyan-600 dark:text-cyan-400 mb-3">
+                            Fidati • Soluções Digitais & Engenharia Web
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Desenvolvimento full-stack contínuo de websites institucionais, landing pages, aplicações web responsivas, automações de processos empresariais, planilhas inteligentes (Google Apps Script / VBA) e aplicativos personalizados para clientes e negócios. Foco em performance, digitalização operacional e experiência do usuário.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 2: Rhodia Solvay Group -->
+                <div class="reveal relative pl-8 sm:pl-10">
+                    <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-emerald-500 border-4 border-slate-50 dark:border-navy-950 shadow-md"></span>
+                    <div class="rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-navy-850 text-slate-700 dark:text-slate-300 text-xs font-mono font-medium">
+                                Nov/2020 – 2022+ (e Estágio em ETEs em 2017)
+                            </span>
+                            <span class="text-xs font-mono text-slate-500">Paulínia / SP</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">
+                            Técnico em Operações / Processos Químicos — DCA
+                        </h3>
+                        <div class="text-sm font-semibold text-emerald-600 dark:text-emerald-400 mb-3">
+                            Rhodia Solvay Group
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+                            Atuação analítica de alta complexidade em laboratório industrial (ICP-OES, cromatografia líquida, gasosa e iônica, espectrofotometria UV-Vis e caracterização de área superficial de sílicas via CTAB e BET). Gestão de instrumentos e lançamentos no SAP, conformidade com ISO 9001, ISO 14001, BPF/BPL e liderança em projetos de digitalização laboratorial.
+                        </p>
+                        <div class="text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-navy-950/60 p-3 rounded-xl border border-slate-200/60 dark:border-slate-800">
+                            <strong>Histórico anterior na empresa:</strong> Estagiário Técnico em Química nas ETEs (Jan/2017 – Dez/2017), atuando com análises físico-químicas/ambientais (CONAMA), controle microbiológico de biorreatores e projetos FPE e VAO.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3: Funcional Mikron / Ultrapan -->
+                <div class="reveal relative pl-8 sm:pl-10">
+                    <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-emerald-500 border-4 border-slate-50 dark:border-navy-950 shadow-md"></span>
+                    <div class="rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-navy-850 text-slate-700 dark:text-slate-300 text-xs font-mono font-medium">
+                                Out/2018 – Nov/2020
+                            </span>
+                            <span class="text-xs font-mono text-slate-500">Valinhos / SP</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">
+                            Analista de P&D e Garantia/Controle da Qualidade
+                        </h3>
+                        <div class="text-sm font-semibold text-emerald-600 dark:text-emerald-400 mb-3">
+                            Funcional Mikron / Ultrapan
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Pesquisa e desenvolvimento em micro e nanoencapsulação aplicada à biotecnologia, alimentos funcionais e fármacos, conduzindo projetos internacionais (<em>Trapped Bifidobacterium</em>, <em>Cannabis Gum</em> e <em>Transfer D3</em>). Desenvolvimento de equipamentos de bancada, análises físico-químicas e microbiológicas, gestão da qualidade (FSSC 2000) e controle de produtos químicos regulados.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 4: PM Drogaria -->
+                <div class="reveal relative pl-8 sm:pl-10">
+                    <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-slate-400 dark:bg-slate-600 border-4 border-slate-50 dark:border-navy-950 shadow-md"></span>
+                    <div class="rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-navy-850 text-slate-700 dark:text-slate-300 text-xs font-mono font-medium">
+                                Jun/2020 – Mai/2021
+                            </span>
+                            <span class="text-xs font-mono text-slate-500">Valinhos / SP</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">
+                            Estagiário Farmacêutico
+                        </h3>
+                        <div class="text-sm font-semibold text-slate-600 dark:text-slate-400 mb-3">
+                            PM Drogaria — Santa Casa de Valinhos
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Dispensação orientada, atenção farmacêutica clínica, monitoramento rigoroso de cadeia fria e termolábeis, além de controle e escrituração de medicamentos sujeitos a controle especial (SNGPC).
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO FORMAÇÃO ACADÊMICA ==================== -->
+    <section id="formacao" class="py-20 bg-white dark:bg-navy-900/60 border-y border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="text-xs font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400 font-semibold">Base Científica & Tecnológica</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">
+                    Formação Acadêmica
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- UNICAMP Highlight Card -->
+                <div class="reveal relative overflow-hidden rounded-2xl bg-gradient-to-br from-cyan-500/10 via-white to-emerald-500/10 dark:from-cyan-950/60 dark:via-navy-950 dark:to-emerald-950/40 border-2 border-cyan-500/50 p-7 shadow-lg">
+                    <div class="flex items-start justify-between gap-4">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-cyan-500 text-white dark:text-navy-950 text-xs font-mono font-bold mb-3">
+                                Pós-Graduação • Concluído em 2025
+                            </span>
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white">
+                                Especialização em Ciência de Dados / Mineração de Dados com IA Aplicada
+                            </h3>
+                            <p class="text-sm font-semibold text-cyan-700 dark:text-cyan-400 mt-1.5">
+                                Universidade Estadual de Campinas (UNICAMP)
+                            </p>
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-xl shrink-0">
+                            <i class="fas fa-award"></i>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-4 leading-relaxed">
+                        Formação avançada em extração de conhecimento em grandes bases de dados, algoritmos de Machine Learning, Inteligência Artificial aplicada, modelagem estatística e análise preditiva.
+                    </p>
+                </div>
+
+                <!-- UNIP -->
+                <div class="reveal rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-3">
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-mono font-semibold">
+                                Graduação • 2016 – 2020
+                            </span>
+                            <i class="fas fa-mortar-pestle text-emerald-500 text-lg"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">
+                            Bacharelado em Farmácia
+                        </h3>
+                        <p class="text-sm font-semibold text-slate-600 dark:text-slate-400 mt-1">
+                            Universidade Paulista (UNIP) — Campinas / SP
+                        </p>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-4 leading-relaxed">
+                        Foco em análises clínicas e toxicológicas, tecnologia farmacêutica, nanotecnologia medicinal, controle de qualidade e farmacotécnica.
+                    </p>
+                </div>
+
+                <!-- ETEP -->
+                <div class="reveal rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-3">
+                            <span class="px-3 py-1 rounded-full bg-slate-200/80 dark:bg-navy-850 text-slate-700 dark:text-slate-300 text-xs font-mono font-semibold">
+                                Ensino Técnico • 2015 – 2016
+                            </span>
+                            <i class="fas fa-vial text-cyan-500 text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                            Técnico em Química
+                        </h3>
+                        <p class="text-sm font-semibold text-slate-600 dark:text-slate-400 mt-1">
+                            Escola Técnica de Paulínia (ETEP) — Paulínia / SP
+                        </p>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-3">
+                        Química analítica qualitativa e quantitativa, processos químicos industriais, análises instrumentais e tratamento de efluentes.
+                    </p>
+                </div>
+
+                <!-- ACEC -->
+                <div class="reveal rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-3">
+                            <span class="px-3 py-1 rounded-full bg-slate-200/80 dark:bg-navy-850 text-slate-700 dark:text-slate-300 text-xs font-mono font-semibold">
+                                Ensino Técnico • 2013 – 2014
+                            </span>
+                            <i class="fas fa-chart-line text-indigo-500 text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                            Técnico em Administração
+                        </h3>
+                        <p class="text-sm font-semibold text-slate-600 dark:text-slate-400 mt-1">
+                            Meu Colégio (ACEC) — Paulínia / SP
+                        </p>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-3">
+                        Gestão empresarial, planejamento estratégico, finanças, logística e processos organizacionais — base fundamental para a gestão da Fidati.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO PUBLICAÇÕES CIENTÍFICAS & NOTAS TÉCNICAS ==================== -->
+    <section id="publicacoes" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">Produção Intelectual</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">
+                        Publicações Científicas & Notas Técnicas
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">
+                        Pesquisas aplicadas em nanotecnologia, metodologias analíticas industriais e inovação premiada.
+                    </p>
+                </div>
+
+                <!-- Category Filter Buttons -->
+                <div class="flex flex-wrap gap-2" id="pub-filters">
+                    <button data-filter="all" class="pub-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-600 text-white shadow-sm transition-all">
+                        Todas (5)
+                    </button>
+                    <button data-filter="pesquisa" class="pub-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-navy-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500 transition-all">
+                        Pesquisas & Artigos
+                    </button>
+                    <button data-filter="nota" class="pub-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-navy-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500 transition-all">
+                        Notas Técnicas & Inovação
+                    </button>
+                </div>
+            </div>
+
+            <!-- Publications Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="pub-grid">
+                
+                <!-- Pub 1 -->
+                <article data-category="pesquisa" class="pub-card reveal rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 p-6 flex flex-col justify-between transition-all shadow-sm hover:shadow-lg">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-mono font-semibold">
+                                Pesquisa Científica
+                            </span>
+                            <span class="text-xs font-mono text-slate-400">Fev / 2019</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug mb-3">
+                            Desenvolvimento de metodologia analítica de nanopartículas de ferro por Gasometria
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">
+                            Validação de método quantitativo baseado em deslocamento gasométrico para caracterização e controle de nanopartículas de ferro elementar.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                        <span><i class="fas fa-user-tie text-emerald-500 mr-1.5"></i>Orientador: Dr. Eduardo Carità</span>
+                    </div>
+                </article>
+
+                <!-- Pub 2 -->
+                <article data-category="pesquisa" class="pub-card reveal rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 p-6 flex flex-col justify-between transition-all shadow-sm hover:shadow-lg">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-mono font-semibold">
+                                Pesquisa Aplicada • P&D
+                            </span>
+                            <span class="text-xs font-mono text-slate-400">Jan / 2019</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug mb-3">
+                            Micronização e Microencapsulação de fármacos com Alginato de Cálcio
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">
+                            Estudo de estabilidade, eficiência de encapsulamento e liberação controlada de ativos utilizando matrizes biopoliméricas na Funcional Mikron.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                        <span><i class="fas fa-user-check text-emerald-500 mr-1.5"></i>Sup.: Ms. Priscila Moreschi Torres</span>
+                    </div>
+                </article>
+
+                <!-- Pub 3 -->
+                <article data-category="pesquisa" class="pub-card reveal rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 p-6 flex flex-col justify-between transition-all shadow-sm hover:shadow-lg">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-mono font-semibold">
+                                Artigo / Revisão Científica
+                            </span>
+                            <span class="text-xs font-mono text-slate-400">Dez / 2020</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug mb-3">
+                            Nanotecnologia Medicinal na Terapêutica do Carcinoma Papilífero e Folicular da Tireoide
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">
+                            Análise de nanocarreadores direcionados para otimização terapêutica e redução de toxicidade sistêmica em neoplasias tireoidianas.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                        <span><i class="fas fa-user-graduate text-emerald-500 mr-1.5"></i>Orientadora: Me. Larissa Teodoro Rabi</span>
+                    </div>
+                </article>
+
+                <!-- Pub 4 -->
+                <article data-category="nota" class="pub-card reveal rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 p-6 flex flex-col justify-between transition-all shadow-sm hover:shadow-lg">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 text-xs font-mono font-semibold">
+                                Nota Técnica da Qualidade
+                            </span>
+                            <span class="text-xs font-mono text-slate-400">DCA • Rhodia Solvay</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug mb-3">
+                            Determinação de limites de especificação para o Branco (RS1) do CTAB na análise de Sílicas
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">
+                            Estudo estatístico e analítico para definição de limites de controle da miscela titulada (RS1) na determinação de área superficial específica de sílicas.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                        <span><i class="fas fa-industry text-cyan-500 mr-1.5"></i>Laboratório DCA • Rhodia Solvay Group</span>
+                    </div>
+                </article>
+
+                <!-- Pub 5 -->
+                <article data-category="nota" class="pub-card reveal rounded-2xl bg-gradient-to-br from-amber-500/5 via-white to-cyan-500/5 dark:from-amber-500/10 dark:via-navy-900 dark:to-cyan-950/30 border border-amber-500/40 p-6 flex flex-col justify-between transition-all shadow-sm hover:shadow-lg md:col-span-2 lg:col-span-2">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-mono font-bold">
+                                <i class="fas fa-trophy"></i> Projeto de Inovação Premiado
+                            </span>
+                            <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Centro Paula Souza • 2019</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white leading-snug mb-3">
+                            Sistema de Previsibilidade na Moldagem Molecular e Síntese de Substâncias
+                        </h3>
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
+                            Concepção de plataforma computacional unindo modelagem química e algoritmos preditivos para simular rotas de síntese e comportamento molecular, reconhecido no <strong>Programa Escola de Inovadores (PEI / Centro Paula Souza)</strong>.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-400">
+                        <span><i class="fas fa-award text-amber-500 mr-1.5"></i>Destaque em Inovação Tecnológica e Química Computacional</span>
+                        <a href="http://lattes.cnpq.br/6056971073547680" target="_blank" rel="noopener noreferrer" class="text-cyan-600 dark:text-cyan-400 font-semibold hover:underline">
+                            Ver registros no Lattes <i class="fas fa-external-link-alt ml-1"></i>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO CLIENTES & PROJETOS DESENVOLVIDOS ==================== -->
+    <section id="clientes" class="py-20 bg-white dark:bg-navy-900/60 border-y border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400 font-semibold">Portfólio Fidati & Soluções</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">
+                        Clientes & Projetos Desenvolvidos
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">
+                        Entregas reais desenvolvidas ao longo de mais de uma década na Fidati, automações laboratoriais e projetos internacionais de P&D.
+                    </p>
+                </div>
+
+                <!-- Filter & Add Client Action -->
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <div class="flex flex-wrap gap-2" id="client-filters">
+                        <button data-filter="all" class="client-filter-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-600 text-white transition-all">
+                            Todos
+                        </button>
+                        <button data-filter="web" class="client-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-navy-950 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500 transition-all">
+                            Web & Apps
+                        </button>
+                        <button data-filter="dados" class="client-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-navy-950 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500 transition-all">
+                            Dados & Automação
+                        </button>
+                        <button data-filter="pd" class="client-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-navy-950 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500 transition-all">
+                            P&D Industrial
+                        </button>
+                    </div>
+
+                    <button id="open-add-client-modal" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-sm transition-all">
+                        <i class="fas fa-plus"></i>
+                        <span>Novo Case</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Clients & Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-7" id="clients-grid">
+                
+                <!-- Card 1: Ecossistema Digital Fidati -->
+                <div data-type="web" class="client-card reveal rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 p-7 flex flex-col justify-between transition-all shadow-sm hover:shadow-xl">
+                    <div>
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <span class="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 text-xs font-mono font-semibold">
+                                Web & Apps • fidati-ti.com.br
+                            </span>
+                            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">
+                            Ecossistema Digital Fidati & Portais Corporativos
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+                            Desenvolvimento de portais web institucionais, landing pages de alta conversão e sistemas hospedados em nuvem para pequenas e médias empresas da região de Campinas e Paulínia, com foco em SEO, velocidade e design responsivo.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-200/70 dark:border-slate-800">
+                        <span class="px-2.5 py-1 rounded-md bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-600 dark:text-slate-300">HTML5 / Tailwind</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-600 dark:text-slate-300">JavaScript ES6+</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-600 dark:text-slate-300">Cloud Hosting</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Aplicativos de Gestão & Vendas -->
+                <div data-type="web" class="client-card reveal rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 p-7 flex flex-col justify-between transition-all shadow-sm hover:shadow-xl">
+                    <div>
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <span class="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 text-xs font-mono font-semibold">
+                                Web App & Automação Comercial
+                            </span>
+                            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+                                <i class="fas fa-mobile-screen-button"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">
+                            Aplicativos de Gestão & Vendas Sob Medida (ex: Ello Pães)
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+                            Web apps responsivos mobile-first equipados com geolocalização em campo, registro de vendas e pedidos em tempo real, controle financeiro e CRM integrado via Google Apps Script e banco de dados em nuvem.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-200/70 dark:border-slate-800">
+                        <span class="px-2.5 py-1 rounded-md bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-600 dark:text-slate-300">PWA / Web App</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-600 dark:text-slate-300">Google Apps Script</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-600 dark:text-slate-300">Geolocalização</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Sistemas Laboratoriais & Dashboards -->
+                <div data-type="dados" class="client-card reveal rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/60 p-7 flex flex-col justify-between transition-all shadow-sm hover:shadow-xl">
+                    <div>
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-mono font-semibold">
+                                Dados & Automação Laboratorial
+                            </span>
+                            <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">
+                            Sistemas Laboratoriais & Dashboards Analíticos
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+                            Aplicações corporativas internas para rastreabilidade operacional, controle de vida útil de colunas cromatográficas, qualificação de padrões analíticos e análise estatística automatizada de resultados.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-200/70 dark:border-slate-800">
+                        <span class="px-2.5 py-1 rounded-md bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-600 dark:text-slate-300">Power Apps</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-600 dark:text-slate-300">SharePoint</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-600 dark:text-slate-300">R & Python</span>
+                    </div>
+                </div>
+
+                <!-- Card 4: Projetos Internacionais de P&D -->
+                <div data-type="pd" class="client-card reveal rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 p-7 flex flex-col justify-between transition-all shadow-sm hover:shadow-xl">
+                    <div>
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-mono font-semibold">
+                                P&D Industrial • Itália & Canadá
+                            </span>
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                                <i class="fas fa-earth-americas"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">
+                            Projetos Internacionais de P&D (Tailor Made)
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+                            Desenvolvimento científico de formulações personalizadas e sistemas de entrega controlada em parceria com clientes internacionais: <strong>Trapped Bifidobacterium</strong> (Itália), <strong>Cannabis Gum</strong> (Itália) e <strong>Transfer D3</strong> (Canadá).
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-200/70 dark:border-slate-800">
+                        <span class="px-2.5 py-1 rounded-md bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-600 dark:text-slate-300">Biotecnologia</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-600 dark:text-slate-300">Microencapsulação</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-600 dark:text-slate-300">Tailor Made P&D</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Parceiros & Depoimentos Strip -->
+            <div class="mt-14 rounded-2xl bg-gradient-to-r from-slate-900 via-navy-900 to-slate-900 text-white p-8 sm:p-10 border border-slate-800 shadow-xl reveal">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8 space-y-3">
+                        <div class="inline-flex items-center gap-2 text-cyan-400 text-xs font-mono uppercase tracking-wider">
+                            <i class="fas fa-handshake"></i>
+                            <span>Visão de Parceiros & Colaboração</span>
+                        </div>
+                        <blockquote class="text-lg sm:text-xl font-medium text-slate-100 leading-relaxed italic">
+                            "A capacidade de compreender a fundo a regra de negócio ou o fluxo analítico do laboratório e traduzi-lo rapidamente em código funcional, planilhas automatizadas ou modelos de dados faz toda a diferença na entrega de valor."
+                        </blockquote>
+                        <p class="text-sm text-slate-400">
+                            — Projetos desenvolvidos via <strong class="text-white">Fidati</strong> & Iniciativas de Digitalização Industrial (2015–2026)
+                        </p>
+                    </div>
+                    <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 justify-end">
+                        <a href="#contato" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-navy-950 font-bold text-sm transition-all">
+                            <i class="fas fa-rocket"></i>
+                            <span>Solicitar Projeto ou Consultoria</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO CONTATO ==================== -->
+    <section id="contato" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="text-xs font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400 font-semibold">Vamos Conversar</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">
+                    Entre em Contato
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-3">
+                    Disponível para oportunidades em Ciência de Dados, Química Analítica/P&D, consultoria em automação ou desenvolvimento de sites e aplicativos pela Fidati.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- Contact Info Cards -->
+                <div class="lg:col-span-5 space-y-4 reveal">
+                    <div class="rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-6 flex items-start gap-4 shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-xl shrink-0">
+                            <i class="fas fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 dark:text-white">Localização</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Paulínia / Campinas — SP, Brasil</p>
+                            <span class="text-xs font-mono text-emerald-600 dark:text-emerald-400">Atuação Presencial & Remota</span>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-6 flex items-start gap-4 shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl shrink-0">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h3 class="font-bold text-slate-900 dark:text-white">E-mail Direto</h3>
+                            <a href="mailto:eligabrielhenri@gmail.com" class="text-sm text-cyan-600 dark:text-cyan-400 hover:underline break-all mt-1 block">
+                                eligabrielhenri@gmail.com
+                            </a>
+                            <button id="copy-email-btn" class="mt-2 inline-flex items-center gap-1.5 text-xs font-mono text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-colors">
+                                <i class="far fa-copy"></i> <span id="copy-email-text">Copiar e-mail</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-6 flex items-start gap-4 shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-green-500/10 text-green-600 dark:text-green-400 flex items-center justify-center text-xl shrink-0">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 dark:text-white">Telefone / WhatsApp</h3>
+                            <a href="https://wa.me/5519988705673" target="_blank" rel="noopener noreferrer" class="text-sm text-slate-700 dark:text-slate-300 hover:text-green-500 font-medium mt-1 block">
+                                +55 (19) 98870-5673
+                            </a>
+                            <a href="https://wa.me/5519988705673" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-green-600 dark:text-green-400 mt-1.5 hover:underline">
+                                Iniciar conversa no WhatsApp <i class="fas fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Contact Form -->
+                <div class="lg:col-span-7 reveal">
+                    <form id="contact-form" class="rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-lg space-y-5" novalidate>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="name" class="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Seu Nome *</label>
+                                <input type="text" id="name" name="name" required placeholder="Ex: João Silva" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-cyan-500 transition-colors">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Seu E-mail *</label>
+                                <input type="email" id="email" name="email" required placeholder="voce@empresa.com.br" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-cyan-500 transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="subject" class="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Assunto / Área de Interesse</label>
+                            <select id="subject" name="subject" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-cyan-500 transition-colors">
+                                <option value="Desenvolvimento Web / App (Fidati)">Desenvolvimento de Site, Sistema ou App (Fidati)</option>
+                                <option value="Ciência de Dados & IA">Projeto de Ciência de Dados, Automação ou IA</option>
+                                <option value="Química Analítica / P&D">Oportunidade / Consultoria em Química Analítica ou P&D</option>
+                                <option value="Networking / Outros">Networking Acadêmico ou Outros Assuntos</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Mensagem *</label>
+                            <textarea id="message" name="message" rows="4" required placeholder="Descreva brevemente sua necessidade, projeto ou oportunidade..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-cyan-500 transition-colors"></textarea>
+                        </div>
+
+                        <!-- Feedback Message Box (No alert() used!) -->
+                        <div id="form-feedback" class="hidden rounded-xl p-4 text-sm font-medium"></div>
+
+                        <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-cyan-600 to-emerald-600 hover:from-cyan-500 hover:to-emerald-500 text-white font-semibold text-sm shadow-lg shadow-cyan-500/20 transition-all">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Enviar Mensagem</span>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-900 dark:bg-navy-950 text-slate-400 border-t border-slate-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center text-white font-mono font-bold text-sm">
+                        EO
+                    </div>
+                    <div>
+                        <p class="text-white font-semibold text-sm">Elioenai Gabriel Henrique de Oliveira</p>
+                        <p class="text-xs text-slate-500">Cientista Analítico • Especialista em Dados (UNICAMP) • Fidati Full-Stack</p>
+                    </div>
+                </div>
+
+                <!-- Social Icons -->
+                <div class="flex items-center gap-4 text-lg">
+                    <a href="https://www.linkedin.com/in/elioenai-gabriel-henrique-de-oliveira-099792137" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-cyan-400 transition-colors"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://github.com/elioenaioliveira/" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="hover:text-white transition-colors"><i class="fab fa-github"></i></a>
+                    <a href="http://lattes.cnpq.br/6056971073547680" target="_blank" rel="noopener noreferrer" aria-label="Lattes" class="hover:text-emerald-400 transition-colors"><i class="fas fa-graduation-cap"></i></a>
+                    <a href="https://www.researchgate.net/profile/Elioenai-Gabriel-Henrique-De-Oliveira" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate" class="hover:text-emerald-400 transition-colors"><i class="fab fa-researchgate"></i></a>
+                    <a href="https://g.dev/elioenaioliveira" target="_blank" rel="noopener noreferrer" aria-label="Google Dev" class="hover:text-cyan-400 transition-colors"><i class="fab fa-google"></i></a>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <p>&copy; 2026 Elioenai Gabriel Henrique de Oliveira. Todos os direitos reservados.</p>
+                <p class="font-mono">Desenvolvido com precisão científica e engenharia web.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL PARA ADICIONAR NOVO CLIENTE / CASE ==================== -->
+    <div id="add-client-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Adicionar Novo Case / Cliente</h3>
+                <button id="close-add-client-modal" class="text-slate-400 hover:text-slate-700 dark:hover:text-white p-1">
+                    <i class="fas fa-times text-lg"></i>
+                </button>
+            </div>
+
+            <form id="add-client-form" class="mt-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-mono uppercase text-slate-500 mb-1">Nome do Projeto / Cliente *</label>
+                    <input type="text" id="new-client-title" required placeholder="Ex: Sistema de Gestão Clínica" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-mono uppercase text-slate-500 mb-1">Categoria *</label>
+                    <select id="new-client-type" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white">
+                        <option value="web">Web & Apps</option>
+                        <option value="dados">Dados & Automação</option>
+                        <option value="pd">P&D Industrial</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-mono uppercase text-slate-500 mb-1">Descrição da Entrega *</label>
+                    <textarea id="new-client-desc" rows="3" required placeholder="Descreva os resultados e soluções implementadas..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-mono uppercase text-slate-500 mb-1">Tecnologias (separadas por vírgula)</label>
+                    <input type="text" id="new-client-tags" placeholder="Ex: Python, React, SQL" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white">
+                </div>
+
+                <div class="flex justify-end gap-3 pt-3">
+                    <button type="button" id="cancel-add-client" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-850">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-semibold">Adicionar ao Portfólio</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT INTERATIVO ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. DARK / LIGHT THEME TOGGLE (Default to Dark Mode for high-tech aesthetic)
+            const htmlEl = document.documentElement;
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+
+            // Initialize theme
+            const savedTheme = localStorage.getItem('eo-portfolio-theme');
+            if (savedTheme === 'light') {
+                htmlEl.classList.remove('dark');
+                themeIcon.className = 'fas fa-moon text-base';
+            } else {
+                htmlEl.classList.add('dark');
+                themeIcon.className = 'fas fa-sun text-base';
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                htmlEl.classList.toggle('dark');
+                const isDark = htmlEl.classList.contains('dark');
+                localStorage.setItem('eo-portfolio-theme', isDark ? 'dark' : 'light');
+                themeIcon.className = isDark ? 'fas fa-sun text-base' : 'fas fa-moon text-base';
+            });
+
+            // 2. MOBILE MENU TOGGLE
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 3. SCROLL REVEAL ANIMATION
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // 4. SCIENTIFIC PUBLICATIONS FILTER
+            const pubFilterBtns = document.querySelectorAll('.pub-filter-btn');
+            const pubCards = document.querySelectorAll('.pub-card');
+
+            pubFilterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Reset button styles
+                    pubFilterBtns.forEach(b => {
+                        b.classList.remove('bg-cyan-600', 'text-white', 'shadow-sm');
+                        b.classList.add('bg-white', 'dark:bg-navy-900', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+                    });
+                    // Active button style
+                    btn.classList.remove('bg-white', 'dark:bg-navy-900', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+                    btn.classList.add('bg-cyan-600', 'text-white', 'shadow-sm');
+
+                    const filter = btn.getAttribute('data-filter');
+                    pubCards.forEach(card => {
+                        if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // 5. CLIENTS & PROJECTS FILTER
+            const clientFilterBtns = document.querySelectorAll('.client-filter-btn');
+            
+            function applyClientFilter(filterValue) {
+                const clientCards = document.querySelectorAll('.client-card');
+                clientCards.forEach(card => {
+                    if (filterValue === 'all' || card.getAttribute('data-type') === filterValue) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+
+            clientFilterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    clientFilterBtns.forEach(b => {
+                        b.classList.remove('bg-cyan-600', 'text-white');
+                        b.classList.add('bg-slate-100', 'dark:bg-navy-950', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+                    });
+                    btn.classList.remove('bg-slate-100', 'dark:bg-navy-950', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+                    btn.classList.add('bg-cyan-600', 'text-white');
+
+                    applyClientFilter(btn.getAttribute('data-filter'));
+                });
+            });
+
+            // 6. INTERACTIVE MODAL TO ADD NEW CLIENT / CASE
+            const addModal = document.getElementById('add-client-modal');
+            const openModalBtn = document.getElementById('open-add-client-modal');
+            const closeModalBtn = document.getElementById('close-add-client-modal');
+            const cancelModalBtn = document.getElementById('cancel-add-client');
+            const addClientForm = document.getElementById('add-client-form');
+            const clientsGrid = document.getElementById('clients-grid');
+
+            function toggleModal(show) {
+                if (show) {
+                    addModal.classList.remove('hidden');
+                    addModal.classList.add('flex');
+                } else {
+                    addModal.classList.add('hidden');
+                    addModal.classList.remove('flex');
+                }
+            }
+
+            openModalBtn.addEventListener('click', () => toggleModal(true));
+            closeModalBtn.addEventListener('click', () => toggleModal(false));
+            cancelModalBtn.addEventListener('click', () => toggleModal(false));
+
+            addClientForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const title = document.getElementById('new-client-title').value.trim();
+                const type = document.getElementById('new-client-type').value;
+                const desc = document.getElementById('new-client-desc').value.trim();
+                const tagsInput = document.getElementById('new-client-tags').value.trim();
+
+                if (!title || !desc) return;
+
+                const typeLabels = {
+                    web: { badge: 'Web & Apps • Fidati', icon: 'fa-laptop-code', color: 'cyan' },
+                    dados: { badge: 'Dados & Automação', icon: 'fa-database', color: 'indigo' },
+                    pd: { badge: 'P&D Industrial', icon: 'fa-flask', color: 'emerald' }
+                };
+                const meta = typeLabels[type] || typeLabels.web;
+
+                const tagsArray = tagsInput ? tagsInput.split(',').map(t => t.trim()).filter(Boolean) : ['Solução Sob Medida'];
+                const tagsHtml = tagsArray.map(tag => 
+                    `<span class="px-2.5 py-1 rounded-md bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-600 dark:text-slate-300">${tag}</span>`
+                ).join('');
+
+                const newCard = document.createElement('div');
+                newCard.setAttribute('data-type', type);
+                newCard.className = `client-card rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 hover:border-${meta.color}-500/60 p-7 flex flex-col justify-between transition-all shadow-sm hover:shadow-xl`;
+                newCard.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <span class="px-3 py-1 rounded-full bg-${meta.color}-500/10 text-${meta.color}-700 dark:text-${meta.color}-300 text-xs font-mono font-semibold">
+                                ${meta.badge}
+                            </span>
+                            <div class="w-10 h-10 rounded-xl bg-${meta.color}-500/10 text-${meta.color}-600 dark:text-${meta.color}-400 flex items-center justify-center">
+                                <i class="fas ${meta.icon}"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">${title}</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">${desc}</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-200/70 dark:border-slate-800">
+                        ${tagsHtml}
+                    </div>
+                `;
+
+                clientsGrid.prepend(newCard);
+                addClientForm.reset();
+                toggleModal(false);
+            });
+
+            // 7. COPY EMAIL TO CLIPBOARD (Using execCommand fallback for iframe compatibility)
+            const copyEmailBtn = document.getElementById('copy-email-btn');
+            const copyEmailText = document.getElementById('copy-email-text');
+
+            copyEmailBtn.addEventListener('click', () => {
+                const tempInput = document.createElement('input');
+                tempInput.value = 'eligabrielhenri@gmail.com';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                    copyEmailText.textContent = 'E-mail copiado!';
+                    setTimeout(() => {
+                        copyEmailText.textContent = 'Copiar e-mail';
+                    }, 2500);
+                } catch (err) {
+                    copyEmailText.textContent = 'eligabrielhenri@gmail.com';
+                }
+                document.body.removeChild(tempInput);
+            });
+
+            // 8. CONTACT FORM VALIDATION & INSTANT FEEDBACK
+            const contactForm = document.getElementById('contact-form');
+            const formFeedback = document.getElementById('form-feedback');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value.trim();
+
+                formFeedback.classList.remove('hidden', 'bg-rose-500/10', 'text-rose-600', 'dark:text-rose-400', 'border', 'border-rose-500/30', 'bg-emerald-500/10', 'text-emerald-700', 'dark:text-emerald-300', 'border-emerald-500/30');
+
+                if (!name || !email || !email.includes('@') || !message) {
+                    formFeedback.classList.add('bg-rose-500/10', 'text-rose-600', 'dark:text-rose-400', 'border', 'border-rose-500/30');
+                    formFeedback.innerHTML = '<i class="fas fa-circle-exclamation mr-2"></i>Por favor, preencha seu nome, um e-mail válido e a mensagem antes de enviar.';
+                    return;
+                }
+
+                formFeedback.classList.add('bg-emerald-500/10', 'text-emerald-700', 'dark:text-emerald-300', 'border', 'border-emerald-500/30');
+                formFeedback.innerHTML = `<i class="fas fa-circle-check mr-2"></i>Obrigado, <strong>${name}</strong>! Sua mensagem sobre <em>"${subject}"</em> foi registrada com sucesso. Em breve retornarei pelo e-mail <strong>${email}</strong>.`;
+                contactForm.reset();
+            });
+        });
+    </script>
+</body>
+</html>
